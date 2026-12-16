@@ -31,7 +31,7 @@ hooks = [
 [[repos]]
 repo = "https://github.com/rhysd/actionlint"
 # renovate: datasource=github-tags depName=rhysd/actionlint
-rev = "v1.7.10"
+rev = "v1.7.12"
 hooks = [
   { id = "actionlint" },
 ]
