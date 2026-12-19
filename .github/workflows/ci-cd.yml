@@ -14,7 +14,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-shell.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-shell.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
     with:
       run-shellcheck: false
       run-actionlint: true
@@ -25,7 +25,7 @@ jobs:
 
   bot-check:
     if: github.event_name == 'pull_request'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/check-bot-commits.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/check-bot-commits.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
     permissions:
       contents: read
       pull-requests: read
@@ -35,5 +35,5 @@ jobs:
     name: Dispatch docs rebuild
     needs: ci
     if: contains(toJSON(github.event.commits.*.modified), 'docs/') || contains(toJSON(github.event.commits.*.added), 'docs/')
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
     secrets: inherit
