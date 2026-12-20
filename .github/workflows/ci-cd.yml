@@ -20,8 +20,12 @@ jobs:
       run-actionlint: true
       actionlint-paths: .github/workflows/
       run-bats: false
-      run-link-check: true
-      link-check-paths: 'docs/**/*.md'
+
+  docs:
+    name: Docs
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-docs.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
+    permissions:
+      contents: read
 
   bot-check:
     if: github.event_name == 'pull_request'
