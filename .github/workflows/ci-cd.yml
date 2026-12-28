@@ -14,7 +14,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-shell.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-shell.yml@966b0910c920ead3b67cb326f456a62229dcaa3c # main
     with:
       run-shellcheck: false
       run-actionlint: true
@@ -23,13 +23,13 @@ jobs:
 
   docs:
     name: Docs
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-docs.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-docs.yml@966b0910c920ead3b67cb326f456a62229dcaa3c # main
     permissions:
       contents: read
 
   bot-check:
     if: github.event_name == 'pull_request'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/check-bot-commits.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/check-bot-commits.yml@966b0910c920ead3b67cb326f456a62229dcaa3c # main
     permissions:
       contents: read
       pull-requests: read
@@ -39,5 +39,5 @@ jobs:
     name: Dispatch docs rebuild
     needs: ci
     if: contains(toJSON(github.event.commits.*.modified), 'docs/') || contains(toJSON(github.event.commits.*.added), 'docs/')
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@966b0910c920ead3b67cb326f456a62229dcaa3c # main
     secrets: inherit
